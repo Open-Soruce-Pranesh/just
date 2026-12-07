@@ -3,6 +3,12 @@ name: CI
 on:
   workflow_dispatch: 
 
+permissions:
+  checks: write
+  actions: read
+  contents: read
+  id-token: write
+
 defaults:
   run:
     shell: bash
@@ -15,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # ============= InvisiRisk Setup =============
+    - name: Setup PSE
+      uses: invisirisk/pse-action@latest
+    # ============= InvisiRisk Setup End =============
     - uses: actions/checkout@v6
 
     - uses: Swatinem/rust-cache@v2
@@ -40,6 +50,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # ============= InvisiRisk Setup =============
+    - name: Setup PSE
+      uses: invisirisk/pse-action@latest
+    # ============= InvisiRisk Setup End =============
     - uses: actions/checkout@v6
 
     - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -55,6 +69,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # ============= InvisiRisk Setup =============
+    - name: Setup PSE
+      uses: invisirisk/pse-action@latest
+    # ============= InvisiRisk Setup End =============
     - uses: actions/checkout@v6
 
     - uses: Swatinem/rust-cache@v2
@@ -80,6 +98,10 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
+    # ============= InvisiRisk Setup =============
+    - name: Setup PSE
+      uses: invisirisk/pse-action@latest
+    # ============= InvisiRisk Setup End =============
     - uses: actions/checkout@v6
 
     - name: Remove Broken WSL bash executable
